@@ -1,1 +1,1 @@
-{"name":"qa-test-data","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs"}}
+{"name":"test-data-generator","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs"}}

@@ -1,4 +1,4 @@
-# QA Data Desk
+# Test data generator
 
 Static HTML/CSS/JavaScript toolkit for authorized manual QA. GitHub Pages serves the repository root.
 

@@ -16,7 +16,7 @@ export async function copy(value) {
   } catch {toast('Не вдалося скопіювати. Дозволь доступ до буфера обміну.');}
 }
 function field(label,value,{wide=false,prefix=''}={}) {
-  const wrap=node('div',{class:'field'+(wide?' wide':'')});const content=node('div',{class:'field-content'});content.append(node('label',{},label));const out=node('output');if(prefix)out.append(node('span',{class:'prefix'},prefix));out.append(document.createTextNode(value));content.append(out);
+  const wrap=node('div',{class:'field'+(wide?' wide':'')});const content=node('div',{class:'field-content'});content.append(node('label',{},label+(prefix?' · '+prefix:'')));const out=node('output');out.append(document.createTextNode(value));content.append(out);
   const button=node('button',{class:'copy',type:'button',title:'Копіювати: '+label,'aria-label':'Копіювати: '+label});button.append(icon('copy'));button.addEventListener('click',()=>copy(value));wrap.append(content,button);return wrap;
 }
 function renderProfile(){const values=[['Ім’я',person.first],['Прізвище',person.last],['Дата народження',person.dob],['Телефон',person.phone],['Вулиця',person.street],['Місто',person.city],['Регіон',person.region],['Postal code',person.postal]];$('profile').replaceChildren(...values.map(([k,v])=>field(k,v,k==='Телефон'?{prefix:'+'+country.dial}:{})));$('phone-note').textContent=['CA','GB','AU'].includes(country.id)?'Телефон: діапазон для вигаданих номерів; OTP недоступний. Адреса синтетична, postal code лише приклад формату.':'Телефон: заповнювач, не активний номер. Адреса синтетична, postal code лише приклад формату.';}

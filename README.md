@@ -6,6 +6,8 @@ Country tabs populate a synthetic John Due identity with reference addresses of 
 
 Bank fixtures link to provider documentation. A valid checksum is not proof of account existence, ownership, or a working live bank redirect. No live-payment or antifraud-bypass functionality is included. Some banks have no verified fixture; authorized testers can save their own QA fixtures locally. Local storage is not encrypted: never put credentials or production bank accounts in it. Switching banks does not regenerate the profile.
 
+All 21 bank tabs in DE/GB/IT/AT/FR/NL/CH include an IBAN. The 16 additions in `bank-examples.js` are published illustrative values from their linked sources, explicitly labeled as format examples, not provider sandbox credentials. Tests check MOD-97, length, country and the expected bank-code substring. No claim is made about account existence, national account/CIN checks, live checkout routing, or current bank/provider support. Wise bank pages can show generic country examples belonging to a different bank; such mislabeled samples were not imported. CA/AU/IN/BR local bank fixtures remain unchanged.
+
 Visa, Mastercard and UnionPay tabs contain the supplied static QA card fixtures, shared across every country. Card numbers are displayed in groups of four and copied as digits only; expiry and CVC have separate copy controls. These fixtures are not certified for any specific provider. Changing countries preserves the selected card system.
 
 ## Sources

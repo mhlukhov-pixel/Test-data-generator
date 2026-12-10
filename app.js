@@ -1,4 +1,4 @@
-import {countries,profile,validIban,providerExamples,addressSources,validateLocalFields,cards} from './data.js?v=20261210-cards';
+import {countries,profile,validIban,providerExamples,addressSources,validateLocalFields,cards} from './data.js?v=20261210-iban';
 const $ = id => document.getElementById(id);
 const icons = () => window.lucide?.createIcons();
 let country,bank,person,toastTimer;
@@ -36,7 +36,7 @@ function renderBank(){
   for(const tab of $('banks').children)tab.setAttribute('aria-selected',String(tab.dataset.bank===bank.id));
   const saved=customFixture();const fixture=saved?{fields:saved,note:'Власні QA-реквізити. Локальний запис, не перевірений провайдером.'}:bank.fixture;
   const result=$('bank-result');result.replaceChildren();
-  if(fixture){const heading=node('div',{class:'result-heading'});heading.append(node('span',{class:'badge'},saved?'Власний QA-набір':'Sandbox провайдера'));if(fixture.source)heading.append(node('a',{class:'source',href:fixture.source,target:'_blank',rel:'noopener noreferrer'},'Джерело ↗'));result.append(heading);const fields=node('div',{class:'fields'});for(const [label,value] of Object.entries(fixture.fields))fields.append(field(label,value,{wide:true}));result.append(fields,node('p',{class:'bank-note'},fixture.note));}
+  if(fixture){const heading=node('div',{class:'result-heading'});heading.append(node('span',{class:'badge'},saved?'Власний QA-набір':fixture.kind==='format'?'Приклад IBAN':'Sandbox провайдера'));if(fixture.source)heading.append(node('a',{class:'source',href:fixture.source,target:'_blank',rel:'noopener noreferrer'},'Джерело ↗'));result.append(heading);const fields=node('div',{class:'fields'});for(const [label,value] of Object.entries(fixture.fields))fields.append(field(label,value,{wide:true}));result.append(fields,node('p',{class:'bank-note'},fixture.note));}
   else {const empty=node('div',{class:'empty'});empty.append(node('strong',{},'Немає підтверджених QA-реквізитів'),node('p',{class:'footnote'},'Для '+bank.name+' додай погоджений тестовий набір нижче.'));result.append(empty);
     if(providerExamples[country.id]){const sample=providerExamples[country.id];const details=node('details',{class:'sample'});details.append(node('summary',{},'Загальний приклад IBAN (не вибраного банку)'));const fields=node('div',{class:'fields'});fields.append(field('IBAN',sample.fields.IBAN,{wide:true}));details.append(fields,node('a',{class:'source',href:sample.source,target:'_blank',rel:'noopener noreferrer'},'Джерело ↗'),node('p',{class:'bank-note'},sample.note));result.append(details);}}
   const labels=country.local||['IBAN'];$('custom-fields').replaceChildren(...labels.map(label=>{const el=node('label',{},label);const input=node('input',{name:label,required:'',autocomplete:'off',spellcheck:'false','aria-label':label,maxlength:'40'});input.value=saved?.[label]||'';el.append(input);return el;}));$('form-error').textContent='';icons();

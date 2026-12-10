@@ -1,3 +1,4 @@
+import {bankExamples} from './bank-examples.js?v=20261210-iban';
 export const STRIPE = 'https://docs.stripe.com/testing#test-a-non-card-payment-method';
 export const SEND = 'https://developer.sendpayments.com/user-guides/api-reference-guides/sandbox/testing-in-the-sandbox/example-routing-codes-and-ibans';
 export const cards = [
@@ -5,7 +6,7 @@ export const cards = [
   {id:'mastercard',name:'Mastercard',number:'2223000048400011',expiry:'11/30',cvc:'307'},
   {id:'unionpay',name:'UnionPay',number:'6243030000000001',expiry:'11/30',cvc:'737'}
 ];
-const bank = (id, name, domain, fixture = null) => ({id, name, domain, fixture});
+const bank = (id, name, domain, fixture = null) => ({id, name, domain, fixture:fixture ?? bankExamples[id] ?? null});
 const iban = (value, source, note = 'Приклад для sandbox провайдера. Відкриття банку в live checkout не підтверджене.') => ({fields: {IBAN: value}, source, note});
 export const countries = [
   {id:'DE',flag:'🇩🇪',name:'Німеччина',currency:'EUR',dial:'49',phone:'015510827XXX',address:['Rathausstrasse 15','Berlin','Berlin','10178'],banks:[

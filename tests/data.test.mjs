@@ -1,7 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {countries,validIban,profile,providerExamples,addressSources,validateLocalFields} from '../data.js';
-test('eleven countries and static profile',()=>{assert.equal(countries.length,11);for(const c of countries){const p=profile(c);assert.equal(p.first,'John');assert.equal(p.last,'Due');assert.equal(p.dob,'11.11.1999');assert.match(p.phone,/^\d+$/);assert.ok(!p.phone.includes('+'));assert.equal(c.address.length,4);assert.ok(c.banks.length>=3);}});
+test('eleven countries and static profile',()=>{assert.equal(countries.length,11);for(const c of countries){const p=profile(c);assert.equal(p.first,'John');assert.equal(p.last,'Due');assert.equal(p.dob,'11.11.1999');assert.match(p.phone,/^\d+(?:XXX)?$/);assert.ok(!p.phone.includes('+'));assert.equal(c.address.length,4);assert.ok(c.banks.length>=3);}});
+test('six supplied phone masks retain national prefixes and hide the final three digits',()=>{const expected={DE:'015510827XXX',IT:'03519878XXX',AT:'06816685XXX',FR:'0324256XXX',NL:'0689892XXX',CH:'0919836XXX'};for(const [id,value] of Object.entries(expected)){const c=countries.find(c=>c.id===id);assert.equal(profile(c).phone,value);assert.equal(profile(c).phone,value);}});
 test('all published IBAN fixtures have valid check digits',()=>{for(const c of countries){for(const b of c.banks)if(b.fixture?.fields.IBAN)assert.ok(validIban(b.fixture.fields.IBAN,c.id),b.name);if(providerExamples[c.id])assert.ok(validIban(providerExamples[c.id].fields.IBAN,c.id));}});
 test('reject invalid IBANs and country mismatches',()=>{assert.equal(validIban('NL02ABNA0123456780','NL'),false);assert.equal(validIban('NL02ABNA0123456789','DE'),false);assert.equal(validIban('CA123','CA'),false);});
 test('CA and AU use local bank fields',()=>{for(const id of ['CA','AU'])assert.ok(countries.find(c=>c.id===id).local);});

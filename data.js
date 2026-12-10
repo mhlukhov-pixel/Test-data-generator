@@ -3,24 +3,24 @@ export const SEND = 'https://developer.sendpayments.com/user-guides/api-referenc
 const bank = (id, name, domain, fixture = null) => ({id, name, domain, fixture});
 const iban = (value, source, note = 'Приклад для sandbox провайдера. Відкриття банку в live checkout не підтверджене.') => ({fields: {IBAN: value}, source, note});
 export const countries = [
-  {id:'DE',flag:'🇩🇪',name:'Німеччина',currency:'EUR',dial:'49',phone:'0300000000',address:['Rathausstrasse 15','Berlin','Berlin','10178'],banks:[
+  {id:'DE',flag:'🇩🇪',name:'Німеччина',currency:'EUR',dial:'49',phone:'015510827XXX',address:['Rathausstrasse 15','Berlin','Berlin','10178'],banks:[
     bank('commerz','Commerzbank','commerzbank.de',iban('DE89370400440532013000',STRIPE)),bank('deutsche','Deutsche Bank','db.com'),bank('n26','N26','n26.com')]},
   {id:'CA',flag:'🇨🇦',name:'Канада',currency:'CAD',dial:'1',phone:'4165550100',address:['100 Queen Street West','Toronto','Ontario','M5H 2N2'],banks:[
     bank('rbc','RBC','rbcroyalbank.com'),bank('td','TD','td.com'),bank('bmo','BMO','bmo.com')],local:['Institution','Transit','Account']},
   {id:'GB',flag:'🇬🇧',name:'Велика Британія',currency:'GBP',dial:'44',phone:'07700900000',address:['Great Russell Street','London','Greater London','WC1B 3DG'],banks:[
     bank('barclays','Barclays','barclays.co.uk',iban('GB33BUKB20201555555555',SEND)),bank('natwest','NatWest','natwest.com'),bank('hsbc','HSBC','hsbc.co.uk')]},
-  {id:'IT',flag:'🇮🇹',name:'Італія',currency:'EUR',dial:'39',phone:'0000000000',address:['Piazza del Campidoglio 1','Roma','Lazio','00186'],banks:[
+  {id:'IT',flag:'🇮🇹',name:'Італія',currency:'EUR',dial:'39',phone:'03519878XXX',address:['Piazza del Campidoglio 1','Roma','Lazio','00186'],banks:[
     bank('intesa','Intesa Sanpaolo','intesasanpaolo.com'),bank('unicredit','UniCredit','unicredit.it'),bank('bpm','Banco BPM','bancobpm.it')]},
-  {id:'AT',flag:'🇦🇹',name:'Австрія',currency:'EUR',dial:'43',phone:'0000000000',address:['Friedrich-Schmidt-Platz 1','Wien','Wien','1010'],banks:[
+  {id:'AT',flag:'🇦🇹',name:'Австрія',currency:'EUR',dial:'43',phone:'06816685XXX',address:['Friedrich-Schmidt-Platz 1','Wien','Wien','1010'],banks:[
     bank('raiffeisen','Raiffeisen','raiffeisen.at',iban('AT483200000012345864',SEND)),bank('erste','Erste Bank','erstebank.at'),bank('bankaustria','Bank Austria','bankaustria.at')]},
   {id:'AU',flag:'🇦🇺',name:'Австралія',currency:'AUD',dial:'61',phone:'0491570006',address:['483 George Street','Sydney','NSW','2000'],banks:[
     bank('stripe','Stripe sandbox','stripe.com',{fields:{BSB:'000000',Account:'000123456'},source:STRIPE,note:'Stripe AU BECS: успішний сценарій у sandbox. Не реквізити CommBank або ANZ.'}),
     bank('commbank','CommBank','commbank.com.au'),bank('anz','ANZ','anz.com.au'),bank('nab','NAB','nab.com.au')],local:['BSB','Account']},
-  {id:'FR',flag:'🇫🇷',name:'Франція',currency:'EUR',dial:'33',phone:'0000000000',address:['29 Rue de Rivoli','Paris','Ile-de-France','75004'],banks:[
+  {id:'FR',flag:'🇫🇷',name:'Франція',currency:'EUR',dial:'33',phone:'0324256XXX',address:['29 Rue de Rivoli','Paris','Ile-de-France','75004'],banks:[
     bank('bnp','BNP Paribas','mabanque.bnpparibas'),bank('agricole','Credit Agricole','credit-agricole.fr'),bank('sg','Societe Generale','societegenerale.fr')]},
-  {id:'NL',flag:'🇳🇱',name:'Нідерланди',currency:'EUR',dial:'31',phone:'0000000000',address:['Amstel 1','Amsterdam','Noord-Holland','1011 PN'],banks:[
+  {id:'NL',flag:'🇳🇱',name:'Нідерланди',currency:'EUR',dial:'31',phone:'0689892XXX',address:['Amstel 1','Amsterdam','Noord-Holland','1011 PN'],banks:[
     bank('abn','ABN AMRO','abnamro.nl',iban('NL02ABNA0123456789',SEND)),bank('ing','ING','ing.nl'),bank('rabo','Rabobank','rabobank.nl')]},
-  {id:'CH',flag:'🇨🇭',name:'Швейцарія',currency:'CHF',dial:'41',phone:'0000000000',address:['Stadthausquai 17','Zurich','Zurich','8001'],banks:[
+  {id:'CH',flag:'🇨🇭',name:'Швейцарія',currency:'CHF',dial:'41',phone:'0919836XXX',address:['Stadthausquai 17','Zurich','Zurich','8001'],banks:[
     bank('ubs','UBS','ubs.com',iban('CH5604835012345678009',SEND)),bank('post','PostFinance','postfinance.ch'),bank('zkb','ZKB','zkb.ch')]},
   {id:'IN',flag:'🇮🇳',name:'Індія',currency:'INR',dial:'91',phone:'0000000000',address:['Shahid Bhagat Singh Road','Mumbai','Maharashtra','400001'],banks:[
     bank('sbi','State Bank of India','sbi.co.in'),bank('hdfc','HDFC Bank','hdfcbank.com'),bank('icici','ICICI Bank','icicibank.com')],local:['IFSC','Account']},
@@ -65,7 +65,7 @@ export function validateLocalFields(country,fields) {
   return '';
 }
 export function profile(country) {
-  // Only NANP, UK and AU use reserved fiction ranges here; other countries keep an explicit placeholder.
+  // User-supplied phone masks stay masked; only reserved CA/GB fiction ranges are randomized.
   let phone = country.phone;
   const random = new Uint32Array(1); crypto.getRandomValues(random);
   if(country.id==='CA') phone = '41655501'+String(random[0]%100).padStart(2,'0');

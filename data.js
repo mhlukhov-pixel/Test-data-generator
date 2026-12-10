@@ -3,26 +3,37 @@ export const SEND = 'https://developer.sendpayments.com/user-guides/api-referenc
 const bank = (id, name, domain, fixture = null) => ({id, name, domain, fixture});
 const iban = (value, source, note = 'Приклад для sandbox провайдера. Відкриття банку в live checkout не підтверджене.') => ({fields: {IBAN: value}, source, note});
 export const countries = [
-  {id:'DE',flag:'🇩🇪',name:'Німеччина',currency:'EUR',dial:'49',phone:'0300000000',address:['Musterstrasse 12','Berlin','Berlin','10115'],banks:[
+  {id:'DE',flag:'🇩🇪',name:'Німеччина',currency:'EUR',dial:'49',phone:'0300000000',address:['Rathausstrasse 15','Berlin','Berlin','10178'],banks:[
     bank('commerz','Commerzbank','commerzbank.de',iban('DE89370400440532013000',STRIPE)),bank('deutsche','Deutsche Bank','db.com'),bank('n26','N26','n26.com')]},
-  {id:'CA',flag:'🇨🇦',name:'Канада',currency:'CAD',dial:'1',phone:'4165550100',address:['12 Example Street','Toronto','Ontario','M5V 2T6'],banks:[
+  {id:'CA',flag:'🇨🇦',name:'Канада',currency:'CAD',dial:'1',phone:'4165550100',address:['100 Queen Street West','Toronto','Ontario','M5H 2N2'],banks:[
     bank('rbc','RBC','rbcroyalbank.com'),bank('td','TD','td.com'),bank('bmo','BMO','bmo.com')],local:['Institution','Transit','Account']},
-  {id:'GB',flag:'🇬🇧',name:'Велика Британія',currency:'GBP',dial:'44',phone:'07700900000',address:['12 Example Street','London','London','SW1A 1AA'],banks:[
+  {id:'GB',flag:'🇬🇧',name:'Велика Британія',currency:'GBP',dial:'44',phone:'07700900000',address:['Great Russell Street','London','Greater London','WC1B 3DG'],banks:[
     bank('barclays','Barclays','barclays.co.uk',iban('GB33BUKB20201555555555',SEND)),bank('natwest','NatWest','natwest.com'),bank('hsbc','HSBC','hsbc.co.uk')]},
-  {id:'IT',flag:'🇮🇹',name:'Італія',currency:'EUR',dial:'39',phone:'0000000000',address:['Via Esempio 12','Roma','Roma','00118'],banks:[
+  {id:'IT',flag:'🇮🇹',name:'Італія',currency:'EUR',dial:'39',phone:'0000000000',address:['Piazza del Campidoglio 1','Roma','Lazio','00186'],banks:[
     bank('intesa','Intesa Sanpaolo','intesasanpaolo.com'),bank('unicredit','UniCredit','unicredit.it'),bank('bpm','Banco BPM','bancobpm.it')]},
-  {id:'AT',flag:'🇦🇹',name:'Австрія',currency:'EUR',dial:'43',phone:'0000000000',address:['Musterstrasse 12','Wien','Wien','1010'],banks:[
+  {id:'AT',flag:'🇦🇹',name:'Австрія',currency:'EUR',dial:'43',phone:'0000000000',address:['Friedrich-Schmidt-Platz 1','Wien','Wien','1010'],banks:[
     bank('raiffeisen','Raiffeisen','raiffeisen.at',iban('AT483200000012345864',SEND)),bank('erste','Erste Bank','erstebank.at'),bank('bankaustria','Bank Austria','bankaustria.at')]},
-  {id:'AU',flag:'🇦🇺',name:'Австралія',currency:'AUD',dial:'61',phone:'0491570006',address:['12 Example Street','Sydney','NSW','2000'],banks:[
+  {id:'AU',flag:'🇦🇺',name:'Австралія',currency:'AUD',dial:'61',phone:'0491570006',address:['483 George Street','Sydney','NSW','2000'],banks:[
     bank('stripe','Stripe sandbox','stripe.com',{fields:{BSB:'000000',Account:'000123456'},source:STRIPE,note:'Stripe AU BECS: успішний сценарій у sandbox. Не реквізити CommBank або ANZ.'}),
     bank('commbank','CommBank','commbank.com.au'),bank('anz','ANZ','anz.com.au'),bank('nab','NAB','nab.com.au')],local:['BSB','Account']},
-  {id:'FR',flag:'🇫🇷',name:'Франція',currency:'EUR',dial:'33',phone:'0000000000',address:['12 Rue Exemple','Paris','Ile-de-France','75001'],banks:[
+  {id:'FR',flag:'🇫🇷',name:'Франція',currency:'EUR',dial:'33',phone:'0000000000',address:['29 Rue de Rivoli','Paris','Ile-de-France','75004'],banks:[
     bank('bnp','BNP Paribas','mabanque.bnpparibas'),bank('agricole','Credit Agricole','credit-agricole.fr'),bank('sg','Societe Generale','societegenerale.fr')]},
-  {id:'NL',flag:'🇳🇱',name:'Нідерланди',currency:'EUR',dial:'31',phone:'0000000000',address:['Voorbeeldstraat 12','Amsterdam','Noord-Holland','1012 AB'],banks:[
+  {id:'NL',flag:'🇳🇱',name:'Нідерланди',currency:'EUR',dial:'31',phone:'0000000000',address:['Amstel 1','Amsterdam','Noord-Holland','1011 PN'],banks:[
     bank('abn','ABN AMRO','abnamro.nl',iban('NL02ABNA0123456789',SEND)),bank('ing','ING','ing.nl'),bank('rabo','Rabobank','rabobank.nl')]},
-  {id:'CH',flag:'🇨🇭',name:'Швейцарія',currency:'CHF',dial:'41',phone:'0000000000',address:['Musterstrasse 12','Zurich','Zurich','8001'],banks:[
+  {id:'CH',flag:'🇨🇭',name:'Швейцарія',currency:'CHF',dial:'41',phone:'0000000000',address:['Stadthausquai 17','Zurich','Zurich','8001'],banks:[
     bank('ubs','UBS','ubs.com',iban('CH5604835012345678009',SEND)),bank('post','PostFinance','postfinance.ch'),bank('zkb','ZKB','zkb.ch')]}
 ];
+export const addressSources = {
+  DE: 'https://www.berlin.de/sehenswuerdigkeiten/3559880-3558930-rotes-rathaus.html',
+  CA: 'https://www.toronto.ca/services-payments/venues-facilities-bookings/booking-city-facilities/civic-centres/',
+  GB: 'https://cindex.camden.gov.uk/kb5/camden/cd/service.page?id=0msuvk-JaGI',
+  IT: 'https://www.comune.roma.it/web/it/home.page',
+  AT: 'https://www.wien.info/de/rathaus-stadtinformation-124820',
+  AU: 'https://www.nsw.gov.au/visiting-and-exploring-nsw/walks-near-me/hidden-gems/city-of-sydney',
+  FR: 'https://lannuaire.service-public.gouv.fr/ile-de-france/paris/34506f20-cf20-4c08-a9de-e56e680aa5ec',
+  NL: 'https://data.amsterdam.nl/adressen/0363200012145295',
+  CH: 'https://www.kultur.stadt-zuerich.ch/adressauskunft'
+};
 export const providerExamples = {
   IT: iban('IT60X0542811101000000123456',SEND,'Приклад SendPayments для перевірки формату. Належність до вибраного банку не підтверджена.'),
   FR: iban('FR7630006000011234567890189',SEND,'Приклад SendPayments для перевірки формату. Належність до вибраного банку не підтверджена.')

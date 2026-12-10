@@ -1,4 +1,4 @@
-import {countries,profile,validIban,providerExamples} from './data.js';
+import {countries,profile,validIban,providerExamples,addressSources} from './data.js';
 const $ = id => document.getElementById(id);
 const icons = () => window.lucide?.createIcons();
 let country,bank,person,toastTimer;
@@ -19,7 +19,7 @@ function field(label,value,{wide=false,prefix=''}={}) {
   const wrap=node('div',{class:'field'+(wide?' wide':'')});const content=node('div',{class:'field-content'});content.append(node('label',{},label+(prefix?' · '+prefix:'')));const out=node('output');out.append(document.createTextNode(value));content.append(out);
   const button=node('button',{class:'copy',type:'button',title:'Копіювати: '+label,'aria-label':'Копіювати: '+label});button.append(icon('copy'));button.addEventListener('click',()=>copy(value));wrap.append(content,button);return wrap;
 }
-function renderProfile(){const values=[['Ім’я',person.first],['Прізвище',person.last],['Дата народження',person.dob],['Телефон',person.phone],['Вулиця',person.street],['Місто',person.city],['Регіон',person.region],['Postal code',person.postal]];$('profile').replaceChildren(...values.map(([k,v])=>field(k,v,k==='Телефон'?{prefix:'+'+country.dial}:{})));$('phone-note').textContent=['CA','GB','AU'].includes(country.id)?'Телефон: діапазон для вигаданих номерів; OTP недоступний. Адреса синтетична, postal code лише приклад формату.':'Телефон: заповнювач, не активний номер. Адреса синтетична, postal code лише приклад формату.';}
+function renderProfile(){const values=[['Ім’я',person.first],['Прізвище',person.last],['Дата народження',person.dob],['Телефон',person.phone],['Вулиця',person.street],['Місто',person.city],['Регіон',person.region],['Postal code',person.postal]];$('profile').replaceChildren(...values.map(([k,v])=>field(k,v,k==='Телефон'?{prefix:'+'+country.dial}:{})));$('phone-note').textContent=['CA','GB','AU'].includes(country.id)?'Телефон: діапазон для вигаданих номерів; OTP недоступний.':'Телефон: заповнювач, не активний номер.';$('address-source').href=addressSources[country.id];}
 const key=()=>`qa-desk-v1:${country.id}:${bank.id}`;
 function customFixture(){try {const data=JSON.parse(localStorage.getItem(key()));return data&&typeof data==='object'&&Object.values(data).every(v=>typeof v==='string')?data:null;}catch{return null;}}
 function renderBank(){

@@ -21,7 +21,11 @@ export const countries = [
   {id:'NL',flag:'🇳🇱',name:'Нідерланди',currency:'EUR',dial:'31',phone:'0000000000',address:['Amstel 1','Amsterdam','Noord-Holland','1011 PN'],banks:[
     bank('abn','ABN AMRO','abnamro.nl',iban('NL02ABNA0123456789',SEND)),bank('ing','ING','ing.nl'),bank('rabo','Rabobank','rabobank.nl')]},
   {id:'CH',flag:'🇨🇭',name:'Швейцарія',currency:'CHF',dial:'41',phone:'0000000000',address:['Stadthausquai 17','Zurich','Zurich','8001'],banks:[
-    bank('ubs','UBS','ubs.com',iban('CH5604835012345678009',SEND)),bank('post','PostFinance','postfinance.ch'),bank('zkb','ZKB','zkb.ch')]}
+    bank('ubs','UBS','ubs.com',iban('CH5604835012345678009',SEND)),bank('post','PostFinance','postfinance.ch'),bank('zkb','ZKB','zkb.ch')]},
+  {id:'IN',flag:'🇮🇳',name:'Індія',currency:'INR',dial:'91',phone:'0000000000',address:['Shahid Bhagat Singh Road','Mumbai','Maharashtra','400001'],banks:[
+    bank('sbi','State Bank of India','sbi.co.in'),bank('hdfc','HDFC Bank','hdfcbank.com'),bank('icici','ICICI Bank','icicibank.com')],local:['IFSC','Account']},
+  {id:'BR',flag:'🇧🇷',name:'Бразилія',currency:'BRL',dial:'55',phone:'00000000000',cpf:'234.518.125-76',address:['Viaduto do Cha 15','Sao Paulo','SP','01002-020'],banks:[
+    bank('itau','Itau','itau.com.br'),bank('bradesco','Bradesco','banco.bradesco'),bank('nubank','Nubank','nubank.com.br')],local:['Bank','Branch','Account']}
 ];
 export const addressSources = {
   DE: 'https://www.berlin.de/sehenswuerdigkeiten/3559880-3558930-rotes-rathaus.html',
@@ -32,7 +36,9 @@ export const addressSources = {
   AU: 'https://www.nsw.gov.au/visiting-and-exploring-nsw/walks-near-me/hidden-gems/city-of-sydney',
   FR: 'https://lannuaire.service-public.gouv.fr/ile-de-france/paris/34506f20-cf20-4c08-a9de-e56e680aa5ec',
   NL: 'https://data.amsterdam.nl/adressen/0363200012145295',
-  CH: 'https://www.kultur.stadt-zuerich.ch/adressauskunft'
+  CH: 'https://www.kultur.stadt-zuerich.ch/adressauskunft',
+  IN: 'https://rbi.org.in/Scripts/contactus.aspx',
+  BR: 'https://prefeitura.sp.gov.br/web/governo/w/acesso_a_informacao/177974'
 };
 export const providerExamples = {
   IT: iban('IT60X0542811101000000123456',SEND,'Приклад SendPayments для перевірки формату. Належність до вибраного банку не підтверджена.'),
@@ -49,11 +55,20 @@ export function validIban(input, country) {
   }
   return remainder === 1;
 }
+export function validateLocalFields(country,fields) {
+  if(country==='IN')return /^[A-Z]{4}0[A-Z0-9]{6}$/.test(fields.IFSC||'')&&/^\d{6,18}$/.test(fields.Account||'')?'':'IFSC: 11 символів (4 літери, 0, 6 літер/цифр). Account: 6–18 цифр.';
+  if(!['AU','CA','BR'].includes(country))return '';
+  if(Object.values(fields).some(value=>!/^\d+$/.test(value)))return 'Локальні реквізити мають містити лише цифри.';
+  if(country==='AU'&&(fields.BSB?.length!==6||!/^\d{5,9}$/.test(fields.Account||'')))return 'BSB: 6 цифр. Account: 5–9 цифр.';
+  if(country==='CA'&&(fields.Institution?.length!==3||fields.Transit?.length!==5||!/^\d{5,12}$/.test(fields.Account||'')))return 'Institution: 3 цифри. Transit: 5 цифр. Account: 5–12 цифр.';
+  if(country==='BR'&&(fields.Bank?.length!==3||!/^\d{1,5}$/.test(fields.Branch||'')||!/^\d{1,20}$/.test(fields.Account||'')))return 'Bank: 3 цифри. Branch: 1–5 цифр. Account: 1–20 цифр.';
+  return '';
+}
 export function profile(country) {
   // Only NANP, UK and AU use reserved fiction ranges here; other countries keep an explicit placeholder.
   let phone = country.phone;
   const random = new Uint32Array(1); crypto.getRandomValues(random);
   if(country.id==='CA') phone = '41655501'+String(random[0]%100).padStart(2,'0');
   if(country.id==='GB') phone = '07700900'+String(random[0]%1000).padStart(3,'0');
-  return {first:'John',last:'Due',dob:'11.11.1999',street:country.address[0],city:country.address[1],region:country.address[2],postal:country.address[3],phone};
+  return {first:'John',last:'Due',dob:'11.11.1999',street:country.address[0],city:country.address[1],region:country.address[2],postal:country.address[3],phone,...(country.cpf?{cpf:country.cpf}:{})};
 }

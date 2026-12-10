@@ -1,4 +1,4 @@
-import {countries,profile,validIban,providerExamples,addressSources,validateLocalFields} from './data.js';
+import {countries,profile,validIban,providerExamples,addressSources,validateLocalFields,cards} from './data.js';
 const $ = id => document.getElementById(id);
 const icons = () => window.lucide?.createIcons();
 let country,bank,person,toastTimer;
@@ -15,10 +15,20 @@ export async function copy(value) {
     toast('Скопійовано');
   } catch {toast('Не вдалося скопіювати. Дозволь доступ до буфера обміну.');}
 }
-function field(label,value,{wide=false,prefix=''}={}) {
+function field(label,value,{wide=false,prefix='',copyValue=value}={}) {
   const wrap=node('div',{class:'field'+(wide?' wide':'')});const content=node('div',{class:'field-content'});content.append(node('label',{},label+(prefix?' · '+prefix:'')));const out=node('output');out.append(document.createTextNode(value));content.append(out);
-  const button=node('button',{class:'copy',type:'button',title:'Копіювати: '+label,'aria-label':'Копіювати: '+label});button.append(icon('copy'));button.addEventListener('click',()=>copy(value));wrap.append(content,button);return wrap;
+  const button=node('button',{class:'copy',type:'button',title:'Копіювати: '+label,'aria-label':'Копіювати: '+label});button.append(icon('copy'));button.addEventListener('click',()=>copy(copyValue));wrap.append(content,button);return wrap;
 }
+function selectCard(id){
+  const selected=cards.find(card=>card.id===id);
+  for(const tab of $('cards').children)tab.setAttribute('aria-selected',String(tab.dataset.card===id));
+  $('card-result').replaceChildren(
+    field('Номер картки',selected.number.match(/.{1,4}/g).join(' '),{wide:true,copyValue:selected.number}),
+    field('Термін дії',selected.expiry),field('CVC',selected.cvc)
+  );icons();
+}
+$('cards').replaceChildren(...cards.map(card=>{const tab=node('button',{role:'tab','aria-selected':'false','data-card':card.id,title:card.name});tab.append(icon('credit-card'),node('span',{},card.name));tab.addEventListener('click',()=>selectCard(card.id));return tab;}));
+selectCard('visa');
 function renderProfile(){const values=[['Ім’я',person.first],['Прізвище',person.last],['Дата народження',person.dob],['Телефон',person.phone],['Вулиця',person.street],['Місто',person.city],['Регіон',person.region],['Postal code',person.postal]];if(person.cpf)values.push(['CPF',person.cpf]);$('profile').replaceChildren(...values.map(([k,v])=>field(k,v,k==='Телефон'?{prefix:'+'+country.dial}:k==='CPF'?{wide:true}:{})));$('phone-note').textContent=person.phone.endsWith('XXX')?'Маскований телефон: останні 3 цифри приховані. Не повний номер.':['CA','GB','AU'].includes(country.id)?'Телефон: діапазон для вигаданих номерів; OTP недоступний.':'Телефон: заповнювач, не активний номер.';$('address-source').href=addressSources[country.id];}
 const key=()=>`qa-desk-v1:${country.id}:${bank.id}`;
 function customFixture(){try {const data=JSON.parse(localStorage.getItem(key()));return data&&typeof data==='object'&&Object.values(data).every(v=>typeof v==='string')?data:null;}catch{return null;}}
@@ -37,7 +47,7 @@ function selectCountry(id){country=countries.find(c=>c.id===id);person=profile(c
   const ready=country.banks.filter(b=>b.fixture||(()=>{try{return !!localStorage.getItem(`qa-desk-v1:${id}:${b.id}`);}catch{return false;}})());const pool=ready.length?ready:country.banks;const rnd=new Uint32Array(1);crypto.getRandomValues(rnd);renderProfile();selectBank(pool[rnd[0]%pool.length].id);try{sessionStorage.setItem('qa-desk-country',id);}catch{}icons();
 }
 $('countries').replaceChildren(...countries.map(c=>{const tab=node('button',{role:'tab','aria-selected':'false','data-country':c.id,title:c.name,'aria-label':c.name});tab.append(node('span',{class:'flag','aria-hidden':'true'},c.flag),node('span',{},c.id));tab.addEventListener('click',()=>selectCountry(c.id));return tab;}));
-for(const id of ['countries','banks']) $(id).addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const buttons=[...$(id).children];const current=buttons.indexOf(document.activeElement);const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(current+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;buttons[next].focus();buttons[next].click();});
+for(const id of ['countries','banks','cards']) $(id).addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const buttons=[...$(id).children];const current=buttons.indexOf(document.activeElement);const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(current+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;buttons[next].focus();buttons[next].click();});
 $('refresh').addEventListener('click',()=>{person=profile(country);renderProfile();icons();toast('Профіль оновлено');});
 $('fixture-form').addEventListener('submit',event=>{event.preventDefault();const fields=Object.fromEntries(new FormData(event.currentTarget));for(const name of Object.keys(fields))fields[name]=fields[name].trim().replace(/\s/g,'').toUpperCase();if(fields.IBAN&&!validIban(fields.IBAN,country.id)){$('form-error').textContent='IBAN: перевір країну, довжину та контрольну суму.';return;}const localError=validateLocalFields(country.id,fields);if(localError){$('form-error').textContent=localError;return;}try{localStorage.setItem(key(),JSON.stringify(fields));renderBank();toast('Збережено локально');}catch{$('form-error').textContent='Браузер не дозволяє локальне збереження.';}});
 $('remove').addEventListener('click',()=>{try{localStorage.removeItem(key());renderBank();toast('Власний набір видалено');}catch{toast('Не вдалося видалити запис');}});

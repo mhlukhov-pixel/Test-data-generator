@@ -18,6 +18,12 @@
       <div id="bank-result"></div>
       <details id="custom"><summary>Власні QA-реквізити</summary><form id="fixture-form"><p class="footnote">Лише тестові значення. Збереження тільки в цьому браузері.</p><div id="custom-fields" class="custom-fields"></div><div class="form-actions"><button class="primary" type="submit"><i data-lucide="save"></i>Зберегти</button><button type="button" id="remove"><i data-lucide="trash-2"></i>Видалити власні</button></div><p id="form-error" role="alert"></p></form></details>
     </section>
+    <section class="bank-section" aria-labelledby="card-title">
+      <div class="section-heading"><h3 id="card-title">Тестові картки</h3><span class="muted">Спільні для всіх країн</span></div>
+      <nav id="cards" class="bank-tabs card-tabs" role="tablist" aria-label="Платіжна система"></nav>
+      <div id="card-result" class="fields"></div>
+      <p class="footnote">Надані QA-дані. Підтримка залежить від тестового середовища провайдера.</p>
+    </section>
     <footer><span>QA-приклади, не для переказів або KYC.</span><a href="https://github.com/mhlukhov-pixel/Test-data-generator" target="_blank" rel="noopener noreferrer">GitHub <i data-lucide="arrow-up-right"></i></a></footer>
   </main>
   <div id="toast" role="status" aria-live="polite"></div>

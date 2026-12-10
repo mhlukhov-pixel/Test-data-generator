@@ -6,6 +6,8 @@ Country tabs populate a synthetic John Due identity with reference addresses of 
 
 Bank fixtures link to provider documentation. A valid checksum is not proof of account existence, ownership, or a working live bank redirect. No live-payment or antifraud-bypass functionality is included. Some banks have no verified fixture; authorized testers can save their own QA fixtures locally. Local storage is not encrypted: never put credentials or production bank accounts in it. Switching banks does not regenerate the profile.
 
+Visa, Mastercard and UnionPay tabs contain the supplied static QA card fixtures, shared across every country. Card numbers are displayed in groups of four and copied as digits only; expiry and CVC have separate copy controls. These fixtures are not certified for any specific provider. Changing countries preserves the selected card system.
+
 ## Sources
 
 - https://docs.stripe.com/testing#test-a-non-card-payment-method

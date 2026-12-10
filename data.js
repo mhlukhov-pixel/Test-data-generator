@@ -22,9 +22,9 @@ export const countries = [
     bank('abn','ABN AMRO','abnamro.nl',iban('NL02ABNA0123456789',SEND)),bank('ing','ING','ing.nl'),bank('rabo','Rabobank','rabobank.nl')]},
   {id:'CH',flag:'🇨🇭',name:'Швейцарія',currency:'CHF',dial:'41',phone:'0919836XXX',address:['Stadthausquai 17','Zurich','Zurich','8001'],banks:[
     bank('ubs','UBS','ubs.com',iban('CH5604835012345678009',SEND)),bank('post','PostFinance','postfinance.ch'),bank('zkb','ZKB','zkb.ch')]},
-  {id:'IN',flag:'🇮🇳',name:'Індія',currency:'INR',dial:'91',phone:'0000000000',address:['Shahid Bhagat Singh Road','Mumbai','Maharashtra','400001'],banks:[
+  {id:'IN',flag:'🇮🇳',name:'Індія',currency:'INR',dial:'91',phone:'0919836XXX',address:['Shahid Bhagat Singh Road','Mumbai','Maharashtra','400001'],banks:[
     bank('sbi','State Bank of India','sbi.co.in'),bank('hdfc','HDFC Bank','hdfcbank.com'),bank('icici','ICICI Bank','icicibank.com')],local:['IFSC','Account']},
-  {id:'BR',flag:'🇧🇷',name:'Бразилія',currency:'BRL',dial:'55',phone:'00000000000',cpf:'234.518.125-76',address:['Viaduto do Cha 15','Sao Paulo','SP','01002-020'],banks:[
+  {id:'BR',flag:'🇧🇷',name:'Бразилія',currency:'BRL',dial:'55',phone:'41977643XXX',cpf:'234.518.125-76',address:['Viaduto do Cha 15','Sao Paulo','SP','01002-020'],banks:[
     bank('itau','Itau','itau.com.br'),bank('bradesco','Bradesco','banco.bradesco'),bank('nubank','Nubank','nubank.com.br')],local:['Bank','Branch','Account']}
 ];
 export const addressSources = {

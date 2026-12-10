@@ -1,4 +1,5 @@
 import {countries,profile,validIban,providerExamples,addressSources,validateLocalFields,cards} from './data.js?v=20261210-iban';
+import {initWidgets} from './widgets.js?v=20261210-widgets';
 const $ = id => document.getElementById(id);
 const icons = () => window.lucide?.createIcons();
 let country,bank,person,toastTimer;
@@ -52,3 +53,4 @@ $('refresh').addEventListener('click',()=>{person=profile(country);renderProfile
 $('fixture-form').addEventListener('submit',event=>{event.preventDefault();const fields=Object.fromEntries(new FormData(event.currentTarget));for(const name of Object.keys(fields))fields[name]=fields[name].trim().replace(/\s/g,'').toUpperCase();if(fields.IBAN&&!validIban(fields.IBAN,country.id)){$('form-error').textContent='IBAN: перевір країну, довжину та контрольну суму.';return;}const localError=validateLocalFields(country.id,fields);if(localError){$('form-error').textContent=localError;return;}try{localStorage.setItem(key(),JSON.stringify(fields));renderBank();toast('Збережено локально');}catch{$('form-error').textContent='Браузер не дозволяє локальне збереження.';}});
 $('remove').addEventListener('click',()=>{try{localStorage.removeItem(key());renderBank();toast('Власний набір видалено');}catch{toast('Не вдалося видалити запис');}});
 let initial='NL';try{const stored=sessionStorage.getItem('qa-desk-country');if(countries.some(c=>c.id===stored))initial=stored;}catch{}selectCountry(initial);
+initWidgets({notify:toast,icons});

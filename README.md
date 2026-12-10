@@ -20,3 +20,9 @@ Examples are provider-scoped, not universally accepted payment credentials. Gene
 ## Development
 
 Run `npm test`. Serve the root with a static HTTP server. No build, API key, account registration, or server-side code required. Lucide icons are loaded from a pinned CDN URL; bank favicons come from Google's favicon service, with initials as fallback.
+
+## Widgets
+
+Profile, bank and card sections are draggable/resizable widgets. Country tabs stay outside the grid. The sliders icon toggles edit mode; widget headers expose drag grips, reorder arrows and numeric width/height controls. The reset icon restores the active viewport's defaults. Desktop (12 columns) and mobile (1 column) have separate local layouts. Only sanitized widget IDs and integer geometry are stored; content, bank details and credentials are not saved with the layout. Widgets keep their own scrollable content when made smaller. Layout changes do not regenerate profiles or reset card/bank selections.
+
+GridStack 14.1.1 is vendored in `vendor/gridstack/` from the official npm package, under its included MIT license.

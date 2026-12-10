@@ -1,4 +1,4 @@
-import {countries,profile,validIban,providerExamples,addressSources,validateLocalFields,cards} from './data.js';
+import {countries,profile,validIban,providerExamples,addressSources,validateLocalFields,cards} from './data.js?v=20261210-cards';
 const $ = id => document.getElementById(id);
 const icons = () => window.lucide?.createIcons();
 let country,bank,person,toastTimer;
